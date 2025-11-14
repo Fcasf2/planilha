@@ -1,0 +1,1625 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planilha de Monitoramento Avançada - Protocolo Anti-Fúngico</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 1.5cm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            font-size: 10pt;
+            line-height: 1.5;
+            color: #f0f0f0;
+            background: #1a1a1a;
+        }
+
+        .page {
+            page-break-after: always;
+            min-height: 29.7cm;
+            padding: 1.5cm;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #f0f0f0;
+        }
+
+        .page:last-child {
+            page-break-after: auto;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: #FFD700;
+            margin-bottom: 1rem;
+            text-align: center;
+            text-shadow: 0 2px 10px rgba(255, 215, 0, 0.3);
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin: 1.5rem 0 1rem 0;
+            border-bottom: 2px solid #FFD700;
+            padding-bottom: 0.5rem;
+        }
+
+        h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #FFD700;
+            margin: 1rem 0 0.5rem 0;
+        }
+
+        .intro {
+            background: rgba(255, 215, 0, 0.15);
+            border-left: 4px solid #FFD700;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+        }
+
+        .intro p {
+            color: #f0f0f0;
+            margin: 0.5rem 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: rgba(45, 45, 45, 0.8);
+            backdrop-filter: blur(10px);
+            font-size: 9pt;
+        }
+
+        th {
+            background: #FFD700;
+            color: #000000;
+            padding: 0.6rem;
+            text-align: left;
+            font-weight: 700;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            font-size: 9pt;
+        }
+
+        td {
+            padding: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f0f0f0;
+            font-size: 9pt;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255, 215, 0, 0.05);
+        }
+
+        .input-field {
+            background: transparent;
+            border: none;
+            border-bottom: 1px dashed rgba(255, 215, 0, 0.5);
+            color: #FFD700;
+            width: 100%;
+            padding: 0.2rem;
+            font-family: 'Roboto', sans-serif;
+            font-size: 9pt;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-bottom: 2px solid #FFD700;
+        }
+
+        .checkbox-cell {
+            text-align: center;
+        }
+
+        .checkbox {
+            width: 15px;
+            height: 15px;
+            border: 2px solid #FFD700;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .section {
+            margin: 1.5rem 0;
+            background: rgba(45, 45, 45, 0.5);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid #FFD700;
+        }
+
+        .section h3 {
+            margin-top: 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+
+        .metric-box {
+            background: rgba(255, 215, 0, 0.1);
+            padding: 0.8rem;
+            border-radius: 5px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .metric-box label {
+            display: block;
+            color: #FFD700;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            font-size: 9pt;
+        }
+
+        .metric-box input {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            color: #FFD700;
+            padding: 0.4rem;
+            border-radius: 3px;
+            font-size: 10pt;
+        }
+
+        .scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 8pt;
+            color: #888;
+        }
+
+        .notes-box {
+            width: 100%;
+            min-height: 80px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            color: #f0f0f0;
+            padding: 0.5rem;
+            border-radius: 3px;
+            font-family: 'Roboto', sans-serif;
+            font-size: 9pt;
+            resize: vertical;
+        }
+
+        .legend {
+            background: rgba(45, 45, 45, 0.6);
+            padding: 0.8rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            font-size: 8pt;
+        }
+
+        .legend h4 {
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+            font-size: 10pt;
+        }
+
+        .legend ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .legend li {
+            margin: 0.3rem 0;
+            color: #f0f0f0;
+        }
+
+        @media print {
+            .page {
+                page-break-after: always;
+            }
+            .input-field, .notes-box, input {
+                border: 1px solid #FFD700;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- PÁGINA 1: CAPA E INSTRUÇÕES -->
+    <div class="page">
+        <h1>📊 PLANILHA DE MONITORAMENTO<br>AVANÇADA</h1>
+        <h2 style="text-align: center; border: none; margin-top: 0.5rem; font-size: 1.2rem; color: #FFD700;">Protocolo Anti-Fúngico</h2>
+        
+        <div class="intro">
+            <h3>Como Usar Esta Planilha</h3>
+            <p><strong>Esta planilha foi criada para você acompanhar seu progresso durante os 7 dias do Protocolo Anti-Fúngico e além.</strong></p>
+            <p>Preencha diariamente todas as seções. Isso vai te ajudar a:</p>
+            <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                <li>Ver suas transformações em tempo real</li>
+                <li>Identificar padrões e melhorias</li>
+                <li>Manter a motivação ao ver o progresso</li>
+                <li>Detectar problemas e ajustar se necessário</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h3>📋 Informações Iniciais</h3>
+            <div class="grid-2">
+                <div class="metric-box">
+                    <label>Data de Início do Protocolo:</label>
+                    <input type="text" placeholder="DD/MM/AAAA">
+                </div>
+                <div class="metric-box">
+                    <label>Peso Inicial (kg):</label>
+                    <input type="text" placeholder="Ex: 75.5">
+                </div>
+                <div class="metric-box">
+                    <label>Cintura Inicial (cm):</label>
+                    <input type="text" placeholder="Ex: 95">
+                </div>
+                <div class="metric-box">
+                    <label>Quadril Inicial (cm):</label>
+                    <input type="text" placeholder="Ex: 110">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🎯 Objetivos</h3>
+            <div class="metric-box">
+                <label>Qual seu objetivo principal?</label>
+                <textarea class="notes-box" placeholder="Ex: Eliminar o fungo, perder 10kg, recuperar minha energia..."></textarea>
+            </div>
+        </div>
+
+        <div class="legend">
+            <h4>📏 Escalas de Avaliação</h4>
+            <ul>
+                <li><strong>Energia:</strong> 1 = Muito cansada | 5 = Normal | 10 = Muita energia</li>
+                <li><strong>Compulsão:</strong> 1 = Sem compulsão | 5 = Moderada | 10 = Muito intensa</li>
+                <li><strong>Fome:</strong> 1 = Sem fome | 5 = Fome normal | 10 = Fome intensa</li>
+                <li><strong>Humor:</strong> 1 = Muito ruim | 5 = Normal | 10 = Excelente</li>
+                <li><strong>Sono:</strong> 1 = Muito ruim | 5 = Regular | 10 = Excelente</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- PÁGINA 2: DIA 1 -->
+    <div class="page">
+        <h2>📅 DIA 1 - FASE 1: ISOLAMENTO</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Métrica</th>
+                    <th style="width: 10%;">Manhã</th>
+                    <th style="width: 10%;">Tarde</th>
+                    <th style="width: 10%;">Noite</th>
+                    <th style="width: 55%;">Observações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Peso (kg)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Energia (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Compulsão (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Fome (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Humor (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section">
+            <h3>🍽️ Refeições do Dia</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Refeição</th>
+                        <th>O que comeu?</th>
+                        <th>Horário</th>
+                        <th>Satisfação (1-10)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Café da Manhã</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Almoço</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Lanche</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Jantar</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>💧 Hidratação</h3>
+            <div class="grid-2">
+                <div class="metric-box">
+                    <label>Copos de Água (meta: 10-12 copos)</label>
+                    <input type="text" placeholder="Ex: 8">
+                </div>
+                <div class="metric-box">
+                    <label>Chás Anti-Fúngicos</label>
+                    <input type="text" placeholder="Ex: 3">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>📝 Notas do Dia</h3>
+            <textarea class="notes-box" placeholder="Como você se sentiu hoje? Quais foram os desafios? O que funcionou bem? Sintomas observados?"></textarea>
+        </div>
+
+        <div class="section">
+            <h3>✅ Checklist do Protocolo</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>✓ Não comi açúcar ou carboidratos refinados</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Não comi após as 20h</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Bebi pelo menos 2,5L de água</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Usei agentes anti-fúngicos (alho, óleo de coco)</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Segui o cronograma de refeições</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PÁGINA 3: DIA 2 -->
+    <div class="page">
+        <h2>📅 DIA 2 - FASE 1: ISOLAMENTO</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Métrica</th>
+                    <th style="width: 10%;">Manhã</th>
+                    <th style="width: 10%;">Tarde</th>
+                    <th style="width: 10%;">Noite</th>
+                    <th style="width: 55%;">Observações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Peso (kg)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Energia (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Compulsão (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Fome (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Humor (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section">
+            <h3>🍽️ Refeições do Dia</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Refeição</th>
+                        <th>O que comeu?</th>
+                        <th>Horário</th>
+                        <th>Satisfação (1-10)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Café da Manhã</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Almoço</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Lanche</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Jantar</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>💧 Hidratação</h3>
+            <div class="grid-2">
+                <div class="metric-box">
+                    <label>Copos de Água</label>
+                    <input type="text" placeholder="Ex: 10">
+                </div>
+                <div class="metric-box">
+                    <label>Chás Anti-Fúngicos</label>
+                    <input type="text" placeholder="Ex: 3">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>📝 Notas do Dia</h3>
+            <textarea class="notes-box" placeholder="Como você se sentiu hoje? Quais foram os desafios? O que funcionou bem?"></textarea>
+        </div>
+
+        <div class="section">
+            <h3>✅ Checklist do Protocolo</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>✓ Não comi açúcar ou carboidratos refinados</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Não comi após as 20h</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Bebi pelo menos 2,5L de água</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Usei agentes anti-fúngicos</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Segui o cronograma de refeições</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PÁGINA 4: DIA 3 -->
+    <div class="page">
+        <h2>📅 DIA 3 - FASE 2: ELIMINAÇÃO</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Métrica</th>
+                    <th style="width: 10%;">Manhã</th>
+                    <th style="width: 10%;">Tarde</th>
+                    <th style="width: 10%;">Noite</th>
+                    <th style="width: 55%;">Observações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Peso (kg)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Energia (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Compulsão (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Fome (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Humor (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section">
+            <h3>🍽️ Refeições do Dia</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Refeição</th>
+                        <th>O que comeu?</th>
+                        <th>Horário</th>
+                        <th>Satisfação (1-10)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Café da Manhã</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Almoço</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Lanche</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Jantar</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>💧 Hidratação</h3>
+            <div class="grid-2">
+                <div class="metric-box">
+                    <label>Copos de Água</label>
+                    <input type="text" placeholder="Ex: 11">
+                </div>
+                <div class="metric-box">
+                    <label>Chás Anti-Fúngicos</label>
+                    <input type="text" placeholder="Ex: 3">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🧄 Agentes Anti-Fúngicos Usados</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>Alho (quantos dentes?)</td>
+                        <td><input type="text" class="input-field" placeholder="Ex: 3"></td>
+                    </tr>
+                    <tr>
+                        <td>Óleo de Coco (colheres)</td>
+                        <td><input type="text" class="input-field" placeholder="Ex: 2"></td>
+                    </tr>
+                    <tr>
+                        <td>Óleo de Orégano (gotas)</td>
+                        <td><input type="text" class="input-field" placeholder="Ex: 4"></td>
+                    </tr>
+                    <tr>
+                        <td>Gengibre</td>
+                        <td><input type="text" class="input-field" placeholder="Sim/Não"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>📝 Notas do Dia</h3>
+            <textarea class="notes-box" placeholder="Como você se sentiu hoje? Notou alguma melhora? Sintomas observados?"></textarea>
+        </div>
+
+        <div class="section">
+            <h3>✅ Checklist do Protocolo</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>✓ Não comi açúcar ou carboidratos refinados</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Não comi após as 20h</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Bebi pelo menos 2,5L de água</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Usei agentes anti-fúngicos</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Segui o cronograma de refeições</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PÁGINA 5: DIA 4 -->
+    <div class="page">
+        <h2>📅 DIA 4 - FASE 2: ELIMINAÇÃO</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Métrica</th>
+                    <th style="width: 10%;">Manhã</th>
+                    <th style="width: 10%;">Tarde</th>
+                    <th style="width: 10%;">Noite</th>
+                    <th style="width: 55%;">Observações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Peso (kg)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Energia (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Compulsão (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Fome (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Humor (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section">
+            <h3>🍽️ Refeições do Dia</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Refeição</th>
+                        <th>O que comeu?</th>
+                        <th>Horário</th>
+                        <th>Satisfação (1-10)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Café da Manhã</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Almoço</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Lanche</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Jantar</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>💧 Hidratação</h3>
+            <div class="grid-2">
+                <div class="metric-box">
+                    <label>Copos de Água</label>
+                    <input type="text" placeholder="Ex: 12">
+                </div>
+                <div class="metric-box">
+                    <label>Chás Anti-Fúngicos</label>
+                    <input type="text" placeholder="Ex: 3">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🧄 Agentes Anti-Fúngicos Usados</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>Alho (quantos dentes?)</td>
+                        <td><input type="text" class="input-field" placeholder="Ex: 3"></td>
+                    </tr>
+                    <tr>
+                        <td>Óleo de Coco (colheres)</td>
+                        <td><input type="text" class="input-field" placeholder="Ex: 2"></td>
+                    </tr>
+                    <tr>
+                        <td>Óleo de Orégano (gotas)</td>
+                        <td><input type="text" class="input-field" placeholder="Ex: 4"></td>
+                    </tr>
+                    <tr>
+                        <td>Gengibre</td>
+                        <td><input type="text" class="input-field" placeholder="Sim/Não"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>📝 Notas do Dia</h3>
+            <textarea class="notes-box" placeholder="Como você se sentiu hoje? Notou alguma melhora? Sintomas observados?"></textarea>
+        </div>
+
+        <div class="section">
+            <h3>✅ Checklist do Protocolo</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>✓ Não comi açúcar ou carboidratos refinados</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Não comi após as 20h</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Bebi pelo menos 2,5L de água</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Usei agentes anti-fúngicos</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Segui o cronograma de refeições</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PÁGINA 6: DIA 5 -->
+    <div class="page">
+        <h2>📅 DIA 5 - FASE 2: ELIMINAÇÃO</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Métrica</th>
+                    <th style="width: 10%;">Manhã</th>
+                    <th style="width: 10%;">Tarde</th>
+                    <th style="width: 10%;">Noite</th>
+                    <th style="width: 55%;">Observações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Peso (kg)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Energia (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Compulsão (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Fome (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Humor (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section">
+            <h3>🍽️ Refeições do Dia</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Refeição</th>
+                        <th>O que comeu?</th>
+                        <th>Horário</th>
+                        <th>Satisfação (1-10)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Café da Manhã</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Almoço</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Lanche</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Jantar</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>💧 Hidratação</h3>
+            <div class="grid-2">
+                <div class="metric-box">
+                    <label>Copos de Água</label>
+                    <input type="text" placeholder="Ex: 11">
+                </div>
+                <div class="metric-box">
+                    <label>Chás Anti-Fúngicos</label>
+                    <input type="text" placeholder="Ex: 3">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🧄 Agentes Anti-Fúngicos Usados</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>Alho (quantos dentes?)</td>
+                        <td><input type="text" class="input-field" placeholder="Ex: 3"></td>
+                    </tr>
+                    <tr>
+                        <td>Óleo de Coco (colheres)</td>
+                        <td><input type="text" class="input-field" placeholder="Ex: 2"></td>
+                    </tr>
+                    <tr>
+                        <td>Óleo de Orégano (gotas)</td>
+                        <td><input type="text" class="input-field" placeholder="Ex: 4"></td>
+                    </tr>
+                    <tr>
+                        <td>Gengibre</td>
+                        <td><input type="text" class="input-field" placeholder="Sim/Não"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>📝 Notas do Dia</h3>
+            <textarea class="notes-box" placeholder="Como você se sentiu hoje? Notou alguma melhora? Sintomas observados?"></textarea>
+        </div>
+
+        <div class="section">
+            <h3>✅ Checklist do Protocolo</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>✓ Não comi açúcar ou carboidratos refinados</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Não comi após as 20h</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Bebi pelo menos 2,5L de água</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Usei agentes anti-fúngicos</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Segui o cronograma de refeições</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PÁGINA 7: DIA 6 -->
+    <div class="page">
+        <h2>📅 DIA 6 - FASE 3: REPROGRAMAÇÃO</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Métrica</th>
+                    <th style="width: 10%;">Manhã</th>
+                    <th style="width: 10%;">Tarde</th>
+                    <th style="width: 10%;">Noite</th>
+                    <th style="width: 55%;">Observações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Peso (kg)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Energia (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Compulsão (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Fome (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Humor (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section">
+            <h3>🍽️ Refeições do Dia</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Refeição</th>
+                        <th>O que comeu?</th>
+                        <th>Horário</th>
+                        <th>Satisfação (1-10)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Café da Manhã</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Almoço</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Lanche</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Jantar</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>💧 Hidratação</h3>
+            <div class="grid-2">
+                <div class="metric-box">
+                    <label>Copos de Água</label>
+                    <input type="text" placeholder="Ex: 12">
+                </div>
+                <div class="metric-box">
+                    <label>Chás Anti-Fúngicos</label>
+                    <input type="text" placeholder="Ex: 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>📝 Notas do Dia</h3>
+            <textarea class="notes-box" placeholder="Como você se sentiu hoje? Notou transformações? Como está sua energia?"></textarea>
+        </div>
+
+        <div class="section">
+            <h3>✅ Checklist do Protocolo</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>✓ Não comi açúcar ou carboidratos refinados</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Não comi após as 20h</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Bebi pelo menos 2,5L de água</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Mantive os princípios anti-fúngicos</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Segui o cronograma de refeições</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PÁGINA 8: DIA 7 -->
+    <div class="page">
+        <h2>📅 DIA 7 - FASE 3: REPROGRAMAÇÃO</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 15%;">Métrica</th>
+                    <th style="width: 10%;">Manhã</th>
+                    <th style="width: 10%;">Tarde</th>
+                    <th style="width: 10%;">Noite</th>
+                    <th style="width: 55%;">Observações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Peso (kg)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td>-</td>
+                    <td>-</td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Energia (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Compulsão (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Fome (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+                <tr>
+                    <td><strong>Humor (1-10)</strong></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="___"></td>
+                    <td><input type="text" class="input-field" placeholder="Observações..."></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="section">
+            <h3>🍽️ Refeições do Dia</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Refeição</th>
+                        <th>O que comeu?</th>
+                        <th>Horário</th>
+                        <th>Satisfação (1-10)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Café da Manhã</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Almoço</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Lanche</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Jantar</td>
+                        <td><input type="text" class="input-field" placeholder="Descreva..."></td>
+                        <td><input type="text" class="input-field" placeholder="__:__"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>💧 Hidratação</h3>
+            <div class="grid-2">
+                <div class="metric-box">
+                    <label>Copos de Água</label>
+                    <input type="text" placeholder="Ex: 12">
+                </div>
+                <div class="metric-box">
+                    <label>Chás Anti-Fúngicos</label>
+                    <input type="text" placeholder="Ex: 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>🎉 Resultados Finais</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Métrica</th>
+                        <th>Inicial</th>
+                        <th>Final (Dia 7)</th>
+                        <th>Diferença</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Peso (kg)</strong></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Cintura (cm)</strong></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Quadril (cm)</strong></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Energia Média</strong></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Compulsão Média</strong></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>📝 Reflexão Final</h3>
+            <textarea class="notes-box" style="min-height: 120px;" placeholder="Como você se sente após completar os 7 dias? Quais foram suas maiores conquistas? O que você aprendeu? Como sua vida mudou?"></textarea>
+        </div>
+
+        <div class="section">
+            <h3>✅ Checklist Final</h3>
+            <table>
+                <tbody>
+                    <tr>
+                        <td>✓ Completei os 7 dias do protocolo</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Eliminei o fungo metabólico</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Sinto mais energia</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ As compulsões desapareceram</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                    <tr>
+                        <td>✓ Estou pronta para a manutenção</td>
+                        <td class="checkbox-cell">☐</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- PÁGINA 9: RESUMO SEMANAL E MANUTENÇÃO -->
+    <div class="page">
+        <h2>📊 RESUMO SEMANAL E MANUTENÇÃO</h2>
+        
+        <div class="section">
+            <h3>📈 Evolução Semanal</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Dia</th>
+                        <th>Peso (kg)</th>
+                        <th>Energia Média</th>
+                        <th>Compulsão Média</th>
+                        <th>Observações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Dia 1</td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Dia 2</td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Dia 3</td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Dia 4</td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Dia 5</td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Dia 6</td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Dia 7</td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>🎯 Metas Alcançadas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Meta</th>
+                        <th>Status</th>
+                        <th>Data Alcançada</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Eliminar o fungo metabólico</td>
+                        <td><input type="text" class="input-field" placeholder="☐/✓"></td>
+                        <td><input type="text" class="input-field" placeholder="DD/MM"></td>
+                    </tr>
+                    <tr>
+                        <td>Perder X kg (especifique)</td>
+                        <td><input type="text" class="input-field" placeholder="☐/✓"></td>
+                        <td><input type="text" class="input-field" placeholder="DD/MM"></td>
+                    </tr>
+                    <tr>
+                        <td>Eliminar compulsões</td>
+                        <td><input type="text" class="input-field" placeholder="☐/✓"></td>
+                        <td><input type="text" class="input-field" placeholder="DD/MM"></td>
+                    </tr>
+                    <tr>
+                        <td>Aumentar energia</td>
+                        <td><input type="text" class="input-field" placeholder="☐/✓"></td>
+                        <td><input type="text" class="input-field" placeholder="DD/MM"></td>
+                    </tr>
+                    <tr>
+                        <td>Melhorar autoestima</td>
+                        <td><input type="text" class="input-field" placeholder="☐/✓"></td>
+                        <td><input type="text" class="input-field" placeholder="DD/MM"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>📅 Monitoramento Pós-Protocolo (Semanas 2-4)</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Semana</th>
+                        <th>Peso (kg)</th>
+                        <th>Cintura (cm)</th>
+                        <th>Energia (1-10)</th>
+                        <th>Compulsão (1-10)</th>
+                        <th>Observações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Semana 2</td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Semana 3</td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                    <tr>
+                        <td>Semana 4</td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                        <td><input type="text" class="input-field" placeholder="___"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h3>💡 Lições Aprendidas</h3>
+            <textarea class="notes-box" style="min-height: 100px;" placeholder="O que você aprendeu sobre si mesma durante o protocolo? Quais hábitos você vai manter? O que mudou na sua vida?"></textarea>
+        </div>
+
+        <div class="intro" style="margin-top: 2rem;">
+            <h3>🎉 Parabéns!</h3>
+            <p>Você completou o Protocolo Anti-Fúngico de 7 dias! Use esta planilha para continuar monitorando seu progresso e manter os resultados. Lembre-se: a manutenção é tão importante quanto o protocolo inicial.</p>
+        </div>
+    </div>
+
+    <script>
+      // Gera uma chave única para cada campo pelo atributo name/id ou por tag+index
+      function getFieldKey(field, i) {
+        if (field.name) return 'pmf_' + field.name;
+        if (field.id) return 'pmf_' + field.id;
+        if (field.closest('table')) {
+          let tableId = field.closest('table').id || '';
+          return `pmf_table_${tableId}_${i}`;
+        }
+        return 'pmf_auto_' + i;
+      }
+      // Salva campo ao editar
+      function saveField(field, i) {
+        var key = getFieldKey(field, i);
+        localStorage.setItem(key, field.value);
+      }
+      // Limpa todos os campos dessa planilha
+      function resetSheet() {
+        if(confirm('Deseja realmente apagar todos os dados preenchidos desta planilha?')) {
+          Object.keys(localStorage).forEach(k => { if(k.startsWith('pmf_')) localStorage.removeItem(k); });
+          location.reload();
+        }
+      }
+      window.addEventListener('DOMContentLoaded', function() {
+        // Adiciona botão fixo para limpar
+        const btn = document.createElement('button');
+        btn.innerText = 'Limpar Dados';
+        btn.style.position = 'fixed';
+        btn.style.top = '20px';
+        btn.style.right = '20px';
+        btn.style.background = '#FFD700';
+        btn.style.color = '#1a1a1a';
+        btn.style.fontWeight = 'bold';
+        btn.style.zIndex = '9999';
+        btn.style.border = 'none';
+        btn.style.padding = '10px 26px';
+        btn.style.fontSize = '12pt';
+        btn.style.borderRadius = '6px';
+        btn.style.cursor = 'pointer';
+        btn.style.boxShadow = '0 2px 10px rgba(0,0,0,0.15)';
+        btn.onclick = resetSheet;
+        document.body.appendChild(btn);
+
+        const allInputs = Array.from(document.querySelectorAll('input[type=text], textarea'));
+        // Restaura
+        allInputs.forEach((field, i) => {
+          var key = getFieldKey(field, i);
+          if(localStorage[key]) {
+            field.value = localStorage[key];
+          }
+          field.addEventListener('change', ()=>saveField(field, i));
+          field.addEventListener('input', ()=>saveField(field, i));
+        });
+      });
+    </script>
+</body>
+</html>
+
